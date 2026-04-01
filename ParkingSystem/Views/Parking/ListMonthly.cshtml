@@ -1,0 +1,25 @@
+﻿@model List<ParkingSystem.Models.MonthlyTicket>
+
+<h2>Danh sách vé tháng</h2>
+
+<table border="1">
+    <tr>
+        <th>Biển số</th>
+        <th>Loại xe</th>
+        <th>Bắt đầu</th>
+        <th>Hết hạn</th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.BienSo</td>
+            <td>@item.LoaiXe</td>
+            <td>@item.NgayBatDau</td>
+            <td>@item.NgayHetHan</td>
+        </tr>
+    }
+</table>
+
+<br />
+<a href="/Parking">← Quay lại</a>

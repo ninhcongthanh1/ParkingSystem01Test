@@ -1,0 +1,55 @@
+﻿@model dynamic
+
+<h2 style="text-align:center">📊 Báo cáo doanh thu</h2>
+
+<canvas id="chart" width="400" height="150"></canvas>
+
+<br />
+
+<table border="1" style="width:100%;text-align:center;">
+    <tr>
+        <th>Tháng</th>
+        <th>Năm</th>
+        <th>Tổng tiền</th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.Thang</td>
+            <td>@item.Nam</td>
+            <td>@item.TongTien</td>
+        </tr>
+    }
+</table>
+
+<br />
+<a href="/Parking">← Quay lại</a>
+
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+    var labels = @Html.Raw(Newtonsoft.Json.JsonConvert.SerializeObject(ViewBag.Labels));
+    var data = @Html.Raw(Newtonsoft.Json.JsonConvert.SerializeObject(ViewBag.Data));
+
+    new Chart(document.getElementById('chart'), {
+        type: 'bar',
+        data: {
+            labels: labels,
+            datasets: [{
+                label: 'Doanh thu',
+                data: data,
+                barThickness: 30
+            }]
+        },
+        options: {
+            responsive: true,
+            scales: {
+                y: {
+                    beginAtZero: true
+                }
+            }
+        }
+    });
+</script>

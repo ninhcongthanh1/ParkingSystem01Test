@@ -1,0 +1,61 @@
+﻿@model List<ParkingSystem.Models.ParkingSpot>
+
+<h2 style="text-align:center">🚗 HỆ THỐNG BÃI GIỮ XE</h2>
+
+<form method="post" asp-action="CheckIn">
+    <input type="text" name="bienSo" placeholder="Biển số xe" required />
+
+    <select name="loaiXe">
+        <option value="XeMay">Xe máy</option>
+        <option value="Oto">Ô tô</option>
+        <option value="XeDap">Xe đạp</option>
+    </select>
+
+    <!-- thêm input ẩn -->
+    <input type="hidden" name="viTri" id="viTriInput" />
+
+    <button type="submit">Xe vào</button>
+</form>
+
+<script>
+    function chonViTri(vitri) {
+        document.getElementById("viTriInput").value = vitri;
+        alert("Đã chọn vị trí: " + vitri);
+    }
+</script>
+
+<hr />
+
+@foreach (var group in Model.GroupBy(x => x.Khu))
+{
+    <h3 style="margin-left:20px">Khu @group.Key</h3>
+
+    <div style="display:flex;flex-wrap:wrap;padding:10px;">
+        @foreach (var spot in group)
+        {
+            <div onclick="chonViTri('@spot.TenViTri')"
+                 style="
+                cursor:pointer;
+                width:70px;height:70px;margin:8px;
+                border-radius:10px;
+                background-color:@(spot.IsOccupied ? "#e74c3c" : "#2ecc71");
+                color:white;
+                display:flex;
+                align-items:center;
+                justify-content:center;">
+                @spot.TenViTri
+            </div>
+        }
+    </div>
+}
+
+<div style="text-align:center;margin-top:20px;">
+    <a href="/Parking/List" style="padding:10px 20px;background:#3498db;color:white;text-decoration:none;border-radius:5px;">
+        Xem danh sách xe
+    </a>
+</div>
+
+<a href="/Parking/Report">📊 Báo cáo</a>
+<br />
+<a href="/Parking/CreateMonthly">➕ Đăng ký vé tháng</a> |
+<a href="/Parking/ListMonthly">📋 Vé tháng</a>

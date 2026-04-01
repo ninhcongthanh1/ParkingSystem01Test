@@ -1,0 +1,28 @@
+﻿<h2>Đăng ký vé tháng</h2>
+
+<form method="post">
+    <div>
+        <label>Biển số:</label>
+        <input type="text" name="bienSo" required />
+    </div>
+
+    <div>
+        <label>Loại xe:</label>
+        <select name="loaiXe">
+            <option value="XeMay">Xe máy</option>
+            <option value="Oto">Ô tô</option>
+            <option value="XeDap">Xe đạp</option>
+        </select>
+    </div>
+
+    <div>
+        <label>Số tháng:</label>
+        <input type="number" name="soThang" value="1" min="1" />
+    </div>
+
+    <br />
+    <button type="submit">Đăng ký</button>
+</form>
+
+<br />
+<a href="/Parking">← Quay lại</a>
